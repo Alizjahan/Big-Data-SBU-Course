@@ -1,9 +1,5 @@
 <div dir="rtl">
 
-<p align="center">
-  <img src="../../assets/header.jpg" alt="Big Data Analytics - HW1 Banner" width="100%">
-</p>
-
 # تمرین اول: تحلیل کلان‌داده با MapReduce و LSH
 
 **درس:** تحلیل سیستم‌های داده‌های حجیم (Big Data) — پاییز ۱۴۰۵ (نیم‌سال ۴۰۵۱)  

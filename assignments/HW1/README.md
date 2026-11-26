@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="../../assets/header.jpg" alt="Big Data Analytics - HW1 Banner" width="100%">
-</p>
-
 # Assignment 1: MapReduce & Locality-Sensitive Hashing (LSH)
 
 **Course:** Big Data Analytics (Fall 2026 / Semester 4051)  
