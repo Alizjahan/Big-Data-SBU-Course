@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% Packages
+% =========================================================
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+% =========================================================
+% Color Palette (Harmonious Modern Academic)
+% =========================================================
+\definecolor{primaryColor}{RGB}{16, 44, 82}      % Deep Midnight Navy (#102C52)
+\definecolor{secondaryColor}{RGB}{28, 90, 160}   % Vibrant Royal Sapphire (#1C5AA0)
+\definecolor{accentColor}{RGB}{198, 130, 24}     % Warm Imperial Amber (#C68218)
+\definecolor{accentDark}{RGB}{160, 102, 14}      % Deep Ochre
+\definecolor{tealAccent}{RGB}{18, 128, 112}      % Persian Emerald Teal (#128070)
+\definecolor{textDark}{RGB}{44, 50, 60}          % Soft Charcoal (#2C323C)
+\definecolor{cardBg}{RGB}{252, 253, 255}         % Crisp Bright Card Body
+\definecolor{cardBorder}{RGB}{210, 220, 234}     % Soft Clean Border
+\definecolor{headerBg}{RGB}{236, 242, 250}       % Soft Navy Table Header Tint
+\definecolor{highlightRow}{RGB}{232, 246, 242}   % Soft Mint for Optimal Row
+
+% =========================================================
+% Hyperref Setup
+% =========================================================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=secondaryColor,
+	urlcolor=secondaryColor,
+	citecolor=secondaryColor,
+	pdftitle={گزارش جامع تمرین دوم تحلیل سیستم‌های داده‌های حجیم},
+	pdfauthor={علیرضا جهانبخش}
+}
+
+% =========================================================
+% Spacing & Typography (Balanced & Standard)
+% =========================================================
+\setstretch{1.24}
+\setlength{\parskip}{0.44em plus 0.1em minus 0.05em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{16pt}
+
+\setlist[itemize]{leftmargin=1.8em, itemsep=0.28em, topsep=0.24em, parsep=0.08em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.28em, topsep=0.24em, parsep=0.08em}
+
+% =========================================================
+% Headers and Footers
+% =========================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\textcolor{textDark}{تحلیل سیستم‌های داده‌های حجیم (\lr{Big Data})}}
+\fancyhead[L]{\small\textcolor{textDark}{تمرین دوم: جریان‌های داده و قوانین انجمنی}}
+\fancyfoot[C]{\small\textcolor{primaryColor}{\bfseries\thepage}}
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{%
+	{\color{accentColor}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}
+}
+
+% =========================================================
+% Section Formatting (Modern Minimalist)
+% =========================================================
+\titleformat{\section}
+	{\normalfont\large\bfseries\color{primaryColor}}
+	{\thesection}{0.7em}{}
+	[\vspace{0.10cm}{\color{cardBorder}\hrule height 0.6pt}]
+
+\titleformat{\subsection}
+	{\normalfont\normalsize\bfseries\color{secondaryColor}}
+	{\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+	{\normalfont\small\bfseries\color{textDark}}
+	{\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% =========================================================
+% Modern Harmonious Card Styles (tcolorbox)
+% =========================================================
+\tcbset{
+	cardbase/.style={
+		enhanced,
+		breakable,
+		colback=cardBg,
+		arc=2mm,
+		boxrule=0.8pt,
+		left=10pt,
+		right=10pt,
+		top=7pt,
+		bottom=7pt,
+		toptitle=4pt,
+		bottomtitle=4pt,
+		fonttitle=\small\bfseries,
+		coltitle=white,
+		titlerule=0pt,
+		before skip=5pt,
+		after skip=5pt
+	},
+	primarycard/.style={
+		cardbase,
+		colframe=primaryColor,
+		colbacktitle=primaryColor
+	},
+	accentcard/.style={
+		cardbase,
+		colframe=accentColor,
+		colbacktitle=accentColor
+	},
+	tealcard/.style={
+		cardbase,
+		colframe=tealAccent,
+		colbacktitle=tealAccent
+	}
+}
+
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+
+% =========================================================
+% Persian Language Setup with XB Niloofar Font
+% =========================================================
+\usepackage{xepersian}
+\settextfont{XB Niloofar}
+\setlatintextfont{XB Niloofar}
+
+\begin{document}
+
+	% =========================================================
+	% Title Page
+	% =========================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+
+		\begingroup
+		\setstretch{1.05}
+
+		\vspace*{0.2cm}
+
+		\noindent\textcolor{primaryColor}{\rule{\textwidth}{1.0pt}}\\[-0.18cm]
+		\noindent\textcolor{accentColor}{\rule{0.35\textwidth}{1.0pt}}
+
+		\vspace{0.5cm}
+
+		\begin{minipage}{0.20\textwidth}
+			\centering
+			\IfFileExists{images/logo.png}{
+				\includegraphics[width=0.90\textwidth]{images/logo.png}
+			}{
+				\vspace{1.0cm}
+				{\small\bfseries [دانشگاه شهید بهشتی]}
+				\vspace{1.0cm}
+			}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.76\textwidth}
+			{\Large\bfseries\textcolor{primaryColor}{دانشگاه شهید بهشتی}}\\[0.12cm]
+			{\normalsize دانشکده مهندسی و علوم کامپیوتر}\\[0.08cm]
+			{\normalsize گروه علم داده‌ها}\\[0.12cm]
+			{\large درس تحلیل سیستم‌های داده‌های حجیم (\lr{Big Data})}\\[0.12cm]
+			\textcolor{accentColor}{\rule{0.55\textwidth}{0.6pt}}
+		\end{minipage}
+
+		\vspace{2.8cm}
+
+		{\normalsize\bfseries\textcolor{accentColor}{گزارش جامع تمرین دوم}}\\[0.30cm]
+		{\LARGE\bfseries\textcolor{primaryColor}{جریان‌های داده، مجموعه‌های پرتکرار و قوانین انجمنی}}\\[0.20cm]
+		{\small\textcolor{textDark}{نمونه‌گیری از جریان، الگوریتم \lr{DGIM}، \lr{Bloom Filter}، \lr{Flajolet--Martin}، \lr{A-Priori} و \lr{PCY}}}
+
+		\vspace{1.4cm}
+
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=primaryColor,
+			width=0.84\textwidth,
+			arc=1.0mm,
+			boxrule=0.6pt,
+			left=12pt,
+			right=12pt,
+			top=8pt,
+			bottom=8pt
+			]
+			{\small\bfseries\textcolor{primaryColor}{مشخصات گزارش و تحویل‌دهنده}}
+
+			\vspace{0.12cm}
+			\textcolor{accentColor}{\rule{\textwidth}{0.4pt}}
+			\vspace{0.18cm}
+
+			\renewcommand{\arraystretch}{1.25}
+			\small
+			\begin{tabular}{@{}>{\bfseries\color{primaryColor}}l@{\hspace{1.5cm}}l@{}}
+				استاد درس:         & سرکار خانم دکتر ریاحی \\
+				دستیاران آموزشی:   & سرکار خانم تارا زارع و جناب آقای علی بهدارنژاد \\
+				دانشجو:            & علیرضا جهانبخش \\
+				شماره دانشجویی:    & ۴۰۴۴۲۲۲۰۶ \\
+				نیم‌سال تحصیلی:     & ۴۰۵۱ (پاییز ۱۴۰۵) \\
+				تاریخ تحویل:       & آذر ۱۴۰۵ \\
+				مخزن گیت‌هاب:      & \href{https://github.com/Alizjahan/Big-Data-SBU-Course/tree/main/assignments/HW2}{\lr{\texttt{Big-Data-SBU-Course/HW2}}} \\
+			\end{tabular}
+			\renewcommand{\arraystretch}{1}
+		\end{tcolorbox}
+
+		\vfill
+
+		\textcolor{accentColor}{\rule{0.32\textwidth}{0.6pt}}\\[0.15cm]
+		{\normalsize\bfseries\textcolor{primaryColor}{دانشکده مهندسی و علوم کامپیوتر}}\\[0.05cm]
+		{\footnotesize\textcolor{textDark}{گروه علم داده‌ها}}
+
+		\endgroup
+	\end{titlepage}
+
+	\tableofcontents
+	\newpage
+
+	% =========================================================
+	% سؤال اول
+	% =========================================================
+	\section{سؤال اول: نمونه‌گیری از جریان و الگوریتم \lr{DGIM}}
+
+	\subsection{الف) نمونه‌گیری مبتنی بر کلید در جریان جست‌وجو}
+
+	در روش نمونه‌گیری مبتنی بر شناسهٔ کاربر (\code{user\_id})، خروجی تابع هش روی ۵ باکت $\{0,1,2,3,4\}$ نگاشت شده و باکت‌های $\{0,1\}$ انتخاب می‌گردند. با بررسی جدول داده‌های مسئله:
+	\begin{itemize}
+		\item کاربر \code{U1} با $h(\text{\code{U1}})=1 \in \{0,1\}$ انتخاب شده و هر ۳ رویداد آن حفظ می‌شود.
+		\item کاربر \code{U3} با $h(\text{\code{U3}})=0 \in \{0,1\}$ انتخاب شده و هر ۳ رویداد آن حفظ می‌شود.
+		\item کاربران \code{U2} ($h=4$)، \code{U4} ($h=3$) و \code{U5} ($h=2$) خارج از مجموعهٔ منتخب قرار داشته و حذف می‌گردند.
+	\end{itemize}
+
+	بنابراین رویدادهای نمونه‌شده عبارت‌اند از:
+	\begin{center}
+		\code{(U1, camera), (U1, laptop), (U1, camera), (U3, laptop), (U3, bag), (U3, bag)}
+	\end{center}
+	تعداد کل رویدادها برابر $N_{\text{total}} = 3 + 2 + 3 + 1 + 2 = 11$ و تعداد رویدادهای باقی‌مانده برابر $N_{\text{sample}} = 3 + 3 = 6$ است؛ در نتیجه نسبت رویدادهای نمونه‌شده به کل رویدادها عبارت است از:
+	\begin{equation}
+		\frac{N_{\text{sample}}}{N_{\text{total}}} = \frac{6}{11} \approx 0.5455 \quad (54.55\%)
+	\end{equation}
+
+	\textbf{علت تفاوت این نسبت با ۴۰ درصد:}
+	در این الگو، نرخ ۴۰ درصد روی \textbf{مجموعهٔ کاربران} (کلید هش) اعمال شده است، نه به صورت مستقل روی تک‌تک رویدادها. در دادهٔ مفروض دقیقاً ۲ کاربر از ۵ کاربر ($40\%$) انتخاب شده‌اند، اما چون تعداد رویدادهای کاربران یکسان نیست و دو کاربر منتخب (\code{U1} و \code{U3}) پرفعالیت‌تر بوده‌اند (هر یک ۳ جست‌وجو)، سهم رویدادهای آن‌ها به $54.55\%$ افزایش یافته است. اگر کاربر $u$ دارای $n_u$ رویداد و $I_u \in \{0,1\}$ نشانگر انتخاب او باشد ($\mathbb{E}[I_u]=0.4$)، امید ریاضی این نسبت برابر $0.4$ است:
+	\begin{equation}
+		\mathbb{E}\!\left[\frac{\sum_u I_u n_u}{\sum_u n_u}\right] = \frac{\sum_u 0.4\, n_u}{\sum_u n_u} = 0.4
+	\end{equation}
+	با این حال در یک اجرای مشخص، به‌ویژه با تعداد کم کاربران یا توزیع چوله (\lr{skewed}) فعالیت کاربران، واریانس نسبت مشاهده‌شده می‌تواند سبب فاصله گرفتن آن از ۴۰ درصد شود.
+
+	\textbf{محاسبه و مقایسهٔ احتمال نگه‌داشتن دو رویداد از یک کاربر:}
+	برای دو رویداد مشخص $e_1$ و $e_2$ متعلق به یک کاربر ثابت $u$ (با پیشامدهای بقای $E_1$ و $E_2$):
+	\begin{itemize}
+		\item \textbf{نمونه‌گیری مستقل رویدادها:} هر رویداد به طور مستقل با احتمال $p=0.4$ نگه داشته می‌شود:
+		\[
+		P(E_1 \cap E_2) = P(E_1)\,P(E_2) = 0.4 \times 0.4 = 0.16 \quad (16\%)
+		\]
+		\item \textbf{نمونه‌گیری مبتنی بر \code{user\_id}:} یا هر دو رویداد کاربر $u$ حفظ می‌شوند یا هیچ‌کدام. پیش از مشخص شدن خروجی هش و با فرض توزیع یکنواخت روی ۵ باکت:
+		\[
+		P(E_1 \cap E_2) = P\!\left(h(u) \in \{0,1\}\right) = \frac{2}{5} = 0.4 \quad (40\%)
+		\]
+	\end{itemize}
+	در نتیجه احتمال بقای هم‌زمان دو رویداد از یک کاربر در روش مبتنی بر شناسهٔ کاربر $2.5$ برابر حالت مستقل است؛ زیرا در این روش $P(E_2 \mid E_1) = 1$ بوده و همبستگی میان رویدادهای یک کاربر به طور کامل حفظ می‌گردد، در حالی که در نمونه‌گیری مستقل $P(E_2 \mid E_1) = 0.4$ است و تاریخچهٔ کاربر تکه‌تکه می‌شود.
+
+	\textbf{وابستگی انتخاب کلید هش به هدف تحلیل و سناریوی مناسب:}
+	انتخاب کلید هش عملاً \textbf{واحد تحلیل (\lr{unit of analysis})} را تعیین می‌کند؛ کلید هش باید منطبق بر موجودیتی باشد که تجمیع (\lr{aggregation}) و تحلیل رفتاری روی آن صورت می‌گیرد. برای تحلیل رفتار کاربران، کلید باید \code{user\_id} باشد، اما اگر هدف شمارش کاربران متمایز برای هر عبارت جست‌وجو باشد، کلید مناسب \code{query} است.
+	در سناریویی مانند برآورد «درصد کاربرانی که در یک بازهٔ زمانی یک عبارت را بیش از یک بار جست‌وجو کرده‌اند» (مثلاً تکرار \code{camera} توسط \code{U1} یا \code{bag} توسط \code{U3})، نمونه‌گیری مستقل با نرخ $0.4$ برای کاربری با دقیقاً ۲ جست‌وجوی تکراری با احتمال $2 \times 0.4 \times 0.6 = 0.48$ فقط یک رویداد را نگه می‌دارد و او را به اشتباه در دستهٔ بدون تکرار می‌شمارد (برآورد اریب). در مقابل، نمونه‌گیری مبتنی بر \code{user\_id} تاریخچهٔ کامل کاربران منتخب را حفظ کرده و برآوردگر نااریبی ارائه می‌دهد.
+
+	\subsection{ب) اجرای گام‌به‌گام الگوریتم \lr{DGIM}}
+
+	جریان ورودی به طول ۲۴ بیت و اندازهٔ پنجره $N=16$ عبارت است از:
+	\begin{center}
+		\code{101101001110101100101011} \quad ($t = 1, 2, \dots, 24$)
+	\end{center}
+	در زمان $t$، پنجرهٔ فعال بازهٔ $[t-N+1,\, t]$ است؛ بنابراین باکتی با برچسب پایانی $ts \le t - N$ منقضی و حذف می‌شود. با ورود هر بیت \code{1}، باکت $(t,1)$ اضافه شده و در صورت تشکیل سه باکت هم‌اندازهٔ $s$، دو باکت \textbf{قدیمی‌تر} به باکتی به اندازهٔ $2s$ با برچسب زمانی باکت جدیدترِ آن دو ادغام می‌شوند. جدول~\ref{tab:dgim-trace} ردیابی کامل گام‌های مؤثر (ورود \code{1} یا انقضای باکت) را نمایش می‌دهد.
+
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\renewcommand{\arraystretch}{1.12}
+		\caption{ردیابی وضعیت باکت‌ها و ادغام‌ها در الگوریتم \lr{DGIM} ($N=16$)}
+		\label{tab:dgim-trace}
+		\begin{tabular}{@{}c c p{6.2cm} p{5.2cm}@{}}
+			\toprule
+			\rowcolor{headerBg}
+			\textbf{زمان $t$} & \textbf{بیت} & \textbf{رویداد (افزودن / ادغام / انقضا)} & \textbf{باکت‌ها (قدیمی به جدید)} \\
+			\midrule
+			$1$ & $1$ & افزودن $(1,1)$ & $(1,1)$ \\
+			$3$ & $1$ & افزودن $(3,1)$ & $(1,1),\,(3,1)$ \\
+			$4$ & $1$ & افزودن $(4,1)$؛ ادغام $(1,1),(3,1)\to(3,2)$ & $(3,2),\,(4,1)$ \\
+			$6$ & $1$ & افزودن $(6,1)$ & $(3,2),\,(4,1),\,(6,1)$ \\
+			$9$ & $1$ & افزودن $(9,1)$؛ ادغام $(4,1),(6,1)\to(6,2)$ & $(3,2),\,(6,2),\,(9,1)$ \\
+			$10$ & $1$ & افزودن $(10,1)$ & $(3,2),\,(6,2),\,(9,1),\,(10,1)$ \\
+			$11$ & $1$ & افزودن $(11,1)$؛ $(9,1),(10,1)\to(10,2)$؛ $(3,2),(6,2)\to(6,4)$ & $(6,4),\,(10,2),\,(11,1)$ \\
+			$13$ & $1$ & افزودن $(13,1)$ & $(6,4),\,(10,2),\,(11,1),\,(13,1)$ \\
+			$15$ & $1$ & افزودن $(15,1)$؛ ادغام $(11,1),(13,1)\to(13,2)$ & $(6,4),\,(10,2),\,(13,2),\,(15,1)$ \\
+			$16$ & $1$ & افزودن $(16,1)$ & $(6,4),\,(10,2),\,(13,2),\,(15,1),\,(16,1)$ \\
+			$19$ & $1$ & افزودن $(19,1)$؛ $(15,1),(16,1)\to(16,2)$؛ $(10,2),(13,2)\to(13,4)$ & $(6,4),\,(13,4),\,(16,2),\,(19,1)$ \\
+			$21$ & $1$ & افزودن $(21,1)$ & $(6,4),\,(13,4),\,(16,2),\,(19,1),\,(21,1)$ \\
+			$22$ & $0$ & انقضای $(6,4)$ چون $6 \le 22 - 16 = 6$ & $(13,4),\,(16,2),\,(19,1),\,(21,1)$ \\
+			$23$ & $1$ & افزودن $(23,1)$؛ ادغام $(19,1),(21,1)\to(21,2)$ & $(13,4),\,(16,2),\,(21,2),\,(23,1)$ \\
+			$24$ & $1$ & افزودن $(24,1)$ & $(13,4),\,(16,2),\,(21,2),\,(23,1),\,(24,1)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	در گام‌های $t \in \{2, 5, 7, 8, 12, 14, 17, 18, 20\}$ بیت ورودی \code{0} بوده و انقضایی رخ نداده است. در پایان ($t=24$) باکت‌ها از قدیمی‌ترین به جدیدترین برابرند با:
+	$(13, 4),\; (16, 2),\; (21, 2),\; (23, 1),\; (24, 1)$.
+
+	\textbf{محاسبهٔ تعداد واقعی، تخمین \lr{DGIM} و خطای نسبی:}
+	\begin{itemize}
+		\item \textbf{تعداد واقعی ۱ها در ۱۶ بیت آخر ($t=9\dots 24$):} زیررشتهٔ \code{1110101100101011} دارای $c = 10$ بیت \code{1} است.
+		\item \textbf{تخمین \lr{DGIM}:} با جمع اندازهٔ باکت‌های کاملاً درونی و نصف اندازهٔ قدیمی‌ترین باکت $(13,4)$ داریم:
+		\[
+		\hat{c} = \frac{4}{2} + 2 + 2 + 1 + 1 = 8
+		\]
+		\item \textbf{علت قاعدهٔ نصف قدیمی‌ترین باکت:} الگوریتم تنها برچسب پایانی باکت را ذخیره می‌کند و نمی‌داند چند بیت از قدیمی‌ترین باکت فعال (بین $1$ تا $2^r$) درون پنجره افتاده است. انتخاب میانهٔ بازه یعنی $\frac{2^r}{2} = 2^{r-1}$ حداکثر خطای مطلق در بدترین حالت را به $2^{r-1}$ محدود و کمینه می‌سازد.
+		\item \textbf{خطای نسبی:}
+		\[
+		\mathrm{Relative\ Error} = \frac{|\hat{c} - c|}{c} = \frac{|8 - 10|}{10} = 0.2 \quad (20\%)
+		\]
+	\end{itemize}
+
+	\begin{tcolorbox}[primarycard, title={اثبات کران خطای حداکثر ۵۰ درصدی \lr{DGIM} بدون فرض یکنواختی}]
+		\small
+		فرض کنید قدیمی‌ترین باکت هم‌پوشان با پنجره اندازهٔ $2^r$ ($r \ge 0$) داشته باشد و تعداد واقعی ۱های آن درون پنجره $x$ باشد ($1 \le x \le 2^r$). بر اساس ناوردای ساختاری \lr{DGIM}، برای هر توانِ دوی کوچک‌تر از $2^r$ حداقل یک باکت کاملاً درون پنجره وجود دارد؛ پس مجموع ۱های باکت‌های جدیدتر حداقل برابر $S_{\text{new}} \ge \sum_{i=0}^{r-1} 2^i = 2^r - 1$ و تعداد کل ۱های واقعی حداقل $c = S_{\text{new}} + x \ge (2^r - 1) + 1 = 2^r$ است. از سوی دیگر خطای مطلق تخمین $\hat{c} = S_{\text{new}} + 2^{r-1}$ برابر $|\hat{c} - c| = |2^{r-1} - x| \le 2^{r-1}$ است. بنابراین:
+		\[
+		\frac{|\hat{c} - c|}{c} \le \frac{2^{r-1}}{2^r} = \frac{1}{2} = 50\%
+		\]
+		این اثبات کاملاً قطعی است و به هیچ فرض آماری دربارهٔ توزیع بیت‌ها نیاز ندارد.
+	\end{tcolorbox}
+
+	% =========================================================
+	% سؤال دوم
+	% =========================================================
+	\newpage
+	\section{سؤال دوم: \lr{Bloom Filter} و الگوریتم \lr{Flajolet--Martin}}
+
+	\subsection{الف) تحلیل \lr{Bloom Filter}}
+
+	با مقادیر $m = 1200$ کلید، $n = 9600$ بیت ($\frac{n}{m} = 8$) و $k = 4$ تابع هش مستقل:
+	\begin{enumerate}
+		\item \textbf{احتمال مثبت کاذب (\lr{False Positive}):}
+		نسبت $\frac{km}{n} = \frac{4 \times 1200}{9600} = 0.5$ است. احتمال صفر ماندن یک بیت برابر $p_0 \approx e^{-km/n} = e^{-0.5}$ بوده و احتمال مثبت کاذب برابر است با:
+		\begin{equation}
+			P_{\text{FP}}(k=4) \approx \left(1 - e^{-0.5}\right)^4 \approx (1 - 0.60653)^4 = (0.39347)^4 \approx 0.02397 \quad (2.40\%)
+		\end{equation}
+		\item \textbf{تعداد بهینهٔ توابع هش و اثر تغییر به مقدار صحیح نزدیک:}
+		مقدار بهینهٔ نظری برابر است با:
+		\begin{equation}
+			k_{\text{opt}} = \frac{n}{m}\ln 2 = 8 \times 0.69315 \approx 5.545
+		\end{equation}
+		نزدیک‌ترین عدد صحیح برابر $k = 6$ است (در $k=5$ مقدار خطا $2.168\%$ است). برای $k = 6$ داریم $\frac{km}{n} = 0.75$ و احتمال مثبت کاذب جدید عبارت است از:
+		\begin{equation}
+			P_{\text{FP}}(k=6) \approx \left(1 - e^{-0.75}\right)^6 \approx (1 - 0.47237)^6 = (0.52763)^6 \approx 0.02158 \quad (2.16\%)
+		\end{equation}
+		بنابراین با تغییر $k$ از $4$ به $6$، احتمال مثبت کاذب حدود $0.24$ واحد درصد (حدود $10\%$ کاهش نسبی) کاهش می‌یابد، هرچند هزینهٔ محاسبهٔ دو هش اضافه به ازای هر عملیات افزوده می‌شود.
+		\item \textbf{علت مثبت کاذب، نبود منفی کاذب و کاربرد عملی:}
+		\begin{itemize}
+			\item \textbf{مثبت کاذب:} اگر تمام $k$ بیتِ متناظر با یک کلید ناموجود، پیش‌تر بر اثر برخورد هش کلیدهای درج‌شده یک شده باشند، فیلتر به اشتباه وجود آن را گزارش می‌دهد.
+			\item \textbf{نبود منفی کاذب:} در \lr{Bloom Filter} استاندارد بیت‌ها فقط از $0$ به $1$ تغییر می‌کنند؛ لذا برای هر کلید درج‌شده، هر $k$ بیت متناظر قطعاً $1$ هستند و پاسخ منفی خطا رخ نمی‌دهد.
+			\item \textbf{کاربرد پیش از بررسی پرهزینه:} در موتورهای ذخیره‌سازی \lr{LSM-Tree} (مانند \lr{RocksDB} و \lr{Cassandra})، پیش از خواندن پرهزینهٔ فایل‌های \lr{SSTable} از دیسک، \lr{Bloom Filter} مقیم حافظه بررسی می‌شود تا در صورت پاسخ منفی، مراجعه به دیسک با اطمینان ۱۰۰٪ حذف گردد.
+		\end{itemize}
+	\end{enumerate}
+
+	\subsection{ب) برآورد تعداد عناصر متمایز با \lr{Flajolet--Martin}}
+
+	برای خروجی‌های هش $12, 40, 24, 5, 16, 33$، نمایش دودویی و طول دنبالهٔ صفرهای انتهایی $r(a)$ در جدول~\ref{tab:fm} آمده است.
+
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\renewcommand{\arraystretch}{1.12}
+		\caption{محاسبهٔ تعداد صفرهای انتهایی در الگوریتم \lr{Flajolet--Martin}}
+		\label{tab:fm}
+		\begin{tabular}{cccc|cccc}
+			\toprule
+			\rowcolor{headerBg}
+			\textbf{خروجی هش} & \textbf{نمایش دودویی} & \textbf{$r(a)$} & \textbf{$2^{r(a)}$} & \textbf{خروجی هش} & \textbf{نمایش دودویی} & \textbf{$r(a)$} & \textbf{$2^{r(a)}$} \\
+			\midrule
+			$12$ & \code{1100} & $2$ & $4$ & $5$ & \code{101} & $0$ & $1$ \\
+			$40$ & \code{101000} & $3$ & $8$ & $16$ & \code{10000} & $4$ & $16$ \\
+			$24$ & \code{11000} & $3$ & $8$ & $33$ & \code{100001} & $0$ & $1$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	بیشینهٔ طول صفرهای انتهایی برابر $R = \max\{2, 3, 3, 0, 4, 0\} = 4$ است؛ در نتیجه تخمین تعداد عناصر متمایز برابر $\hat{D} = 2^R = 2^4 = 16$ خواهد بود. (فاصلهٔ این برآورد با مقدار واقعی $6$ ناشی از واریانس بالای تک تابع هش است که در عمل با میانهٔ میانگین‌های چند تابع هش مستقل برطرف می‌شود.)
+
+	% =========================================================
+	% سؤال سوم
+	% =========================================================
+	\newpage
+	\section{سؤال سوم: مجموعه‌های پرتکرار و قوانین انجمنی}
+
+	تعداد کل سبدها برابر $N = 9$ (\code{T1} تا \code{T9}) و آستانهٔ حداقل پشتیبانی برابر $s = 3$ سبد است.
+
+	\subsection{الف) پشتیبانی مجموعه‌های تک‌قلمی تا چهارقلمی}
+
+	در جدول~\ref{tab:freq-itemsets}، پشتیبانی تمامی زیرمجموعه‌های غیرتهی اقلام محاسبه شده است.
+
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\renewcommand{\arraystretch}{1.10}
+		\caption{پشتیبانی تمامی زیرمجموعه‌های اقلام و وضعیت پرتکرار بودن ($s=3$)}
+		\label{tab:freq-itemsets}
+		\begin{tabular}{@{}c c l c c@{}}
+			\toprule
+			\rowcolor{headerBg}
+			\textbf{اندازه} & \textbf{مجموعهٔ اقلام} & \textbf{سبدهای شامل مجموعه} & \textbf{پشتیبانی} & \textbf{وضعیت} \\
+			\midrule
+			\multirow{4}{*}{تک‌قلمی} & $\{A\}$ & \code{T1, T2, T3, T4, T5, T7, T8} & $7$ & پرتکرار \\
+			& $\{B\}$ & \code{T1, T2, T3, T4, T5, T6, T7, T8, T9} & $9$ & پرتکرار \\
+			& $\{C\}$ & \code{T1, T3, T4, T5, T6, T8, T9} & $7$ & پرتکرار \\
+			& $\{D\}$ & \code{T3, T4, T6, T7, T8} & $5$ & پرتکرار \\
+			\midrule
+			\multirow{6}{*}{دوقلمی} & $\{A,B\}$ & \code{T1, T2, T3, T4, T5, T7, T8} & $7$ & پرتکرار \\
+			& $\{A,C\}$ & \code{T1, T3, T4, T5, T8} & $5$ & پرتکرار \\
+			& $\{A,D\}$ & \code{T3, T4, T7, T8} & $4$ & پرتکرار \\
+			& $\{B,C\}$ & \code{T1, T3, T4, T5, T6, T8, T9} & $7$ & پرتکرار \\
+			& $\{B,D\}$ & \code{T3, T4, T6, T7, T8} & $5$ & پرتکرار \\
+			& $\{C,D\}$ & \code{T3, T4, T6, T8} & $4$ & پرتکرار \\
+			\midrule
+			\multirow{4}{*}{سه‌قلمی} & $\{A,B,C\}$ & \code{T1, T3, T4, T5, T8} & $5$ & پرتکرار \\
+			& $\{A,B,D\}$ & \code{T3, T4, T7, T8} & $4$ & پرتکرار \\
+			& $\{A,C,D\}$ & \code{T3, T4, T8} & $3$ & پرتکرار \\
+			& $\{B,C,D\}$ & \code{T3, T4, T6, T8} & $4$ & پرتکرار \\
+			\midrule
+			چهارقلمی & $\{A,B,C,D\}$ & \code{T3, T4, T8} & $3$ & پرتکرار \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	همان‌طور که مشاهده می‌شود، تمام ۴ تک‌قلمی، ۶ دوقلمی، ۴ سه‌قلمی و همچنین مجموعهٔ چهارقلمی $\{A,B,C,D\}$ (با پشتیبانی $3 \ge s$ در سبدهای \code{T3, T4, T8}) پرتکرار هستند.
+
+	\subsection{ب) محاسبهٔ پشتیبانی، \lr{confidence} و \lr{interest} علامت‌دار}
+
+	با توجه به تعاریف $\mathrm{support}(I \cup \{j\}) = \frac{\mathrm{count}(I \cup \{j\})}{N}$، $\mathrm{conf}(I \to j) = \frac{\mathrm{count}(I \cup \{j\})}{\mathrm{count}(I)}$ و $\mathrm{interest}(I \to j) = \mathrm{conf}(I \to j) - P(j)$:
+	\begin{itemize}
+		\item \textbf{قانون $AB \to C$:} پشتیبانی اجتماع $\{A,B,C\}$ برابر $5$ سبد ($\frac{5}{9} \approx 0.5556$)، احتمال پایهٔ $C$ برابر $P(C) = \frac{7}{9} \approx 0.7778$، و مقادیر اطمینان و علاقه عبارت‌اند از:
+		\[
+		\mathrm{conf}(AB \to C) = \frac{5}{7} \approx 0.7143, \qquad
+		\mathrm{interest}(AB \to C) = \frac{5}{7} - \frac{7}{9} = -\frac{4}{63} \approx -0.0635
+		\]
+		\item \textbf{قانون $A \to D$:} پشتیبانی اجتماع $\{A,D\}$ برابر $4$ سبد ($\frac{4}{9} \approx 0.4444$)، احتمال پایهٔ $D$ برابر $P(D) = \frac{5}{9} \approx 0.5556$، و مقادیر اطمینان و علاقه عبارت‌اند از:
+		\[
+		\mathrm{conf}(A \to D) = \frac{4}{7} \approx 0.5714, \qquad
+		\mathrm{interest}(A \to D) = \frac{4}{7} - \frac{5}{9} = +\frac{1}{63} \approx +0.0159
+		\]
+	\end{itemize}
+
+	\subsection{ج) تحلیل بالا بودن \lr{confidence} هم‌زمان با \lr{interest} نزدیک به صفر}
+
+	معیار \lr{confidence} تنها احتمال شرطی $P(j \mid I)$ را می‌سنجد و فراوانی پایهٔ قلم تالی یعنی $P(j)$ را نادیده می‌گیرد. اگر کالای $j$ به خودی خود بسیار رایج باشد، $P(j \mid I)$ برای اغلب مقدم‌ها بالا خواهد بود، حتی اگر حضور $I$ نقشی در افزایش احتمال $j$ نداشته باشد. در نتایج بخش قبل، قانون $AB \to C$ دارای $\mathrm{conf} = 71.43\%$ است، اما چون $P(C) = 77.78\%$ از آن بیشتر است، حضور $A$ و $B$ عملاً همبستگی منفی خفیفی با $C$ دارد ($\mathrm{interest} = -0.0635$). در قانون $A \to D$ نیز $\mathrm{conf} = 57.14\%$ تقریباً هم‌سطح $P(D) = 55.56\%$ است که به $\mathrm{interest} = +0.0159$ (نزدیک به استقلال) منجر شده است.
+
+	\subsection{د) مجموعه‌های پرتکرار \lr{Maximal} و \lr{Closed}}
+
+	\begin{itemize}
+		\item \textbf{مجموعه‌های \lr{Maximal}:} مجموعه‌ای پرتکرار است که هیچ ابرمجموعهٔ اکید پرتکراری نداشته باشد. از آنجا که $\{A,B,C,D\}$ خود پرتکرار است، تنها مجموعهٔ \lr{Maximal} برابر است با:
+		\[
+		\mathcal{M} = \bigl\{\{A, B, C, D\} : 3\bigr\}
+		\]
+		\item \textbf{مجموعه‌های \lr{Closed}:} مجموعه‌ای پرتکرار است که هیچ ابرمجموعهٔ اکیدی با پشتیبانی دقیقاً برابر نداشته باشد. چون قلم $B$ در تمام ۹ سبد حضور دارد، افزودن $B$ به هر مجموعهٔ فاقد $B$ پشتیبانی آن را تغییر نمی‌دهد (مثلاً $\mathrm{sup}(\{A\}) = \mathrm{sup}(\{A,B\}) = 7$ و $\mathrm{sup}(\{A,C,D\}) = \mathrm{sup}(\{A,B,C,D\}) = 3$). در مقابل، برای هر ۸ مجموعهٔ شامل $B$ افزودن هر قلم جدیدی پشتیبانی را اکیداً کاهش می‌دهد:
+		\begin{align*}
+		\mathcal{C} = \bigl\{&\{B\}:9,\; \{A,B\}:7,\; \{B,C\}:7,\; \{B,D\}:5,\\
+		&\{A,B,C\}:5,\; \{A,B,D\}:4,\; \{B,C,D\}:4,\; \{A,B,C,D\}:3\bigr\}
+		\end{align*}
+	\end{itemize}
+	\textbf{مقایسهٔ حفظ اطلاعات:} نمایش \textbf{\lr{Closed}} اطلاعات شمارش پشتیبانی را به صورت \textbf{بدون اتلاف (\lr{lossless})} حفظ می‌کند، زیرا پشتیبانی دقیق هر مجموعهٔ پرتکرار $X$ از رابطهٔ $\mathrm{sup}(X) = \max\{\mathrm{sup}(Y) \mid Y \in \mathcal{C},\; X \subseteq Y\}$ قابل بازیابی است (مثلاً برای $\{A,C\}$ بیشینهٔ پشتیبانی $\{A,B,C\}:5$ و $\{A,B,C,D\}:3$ برابر $5$ است). اما نمایش \lr{Maximal} با اتلاف (\lr{lossy}) است و تنها پرتکرار بودن زیرمجموعه‌ها را بدون مقدار دقیق پشتیبانی مشخص می‌کند.
+
+	% =========================================================
+	% سؤال چهارم
+	% =========================================================
+	\newpage
+	\section{سؤال چهارم: تحلیل گام‌به‌گام الگوریتم \lr{PCY}}
+
+	با همان ۹ سبد، آستانهٔ $s = 5$، نگاشت $A=1, B=2, C=3, D=4$ و تابع هش $h(i, j) = (i + j) \bmod 5$ ($i < j$):
+
+	\subsection{الف) تعیین زوج‌های کاندید برای گذر دوم}
+
+	در گذر اول، شمارش تک‌قلمی‌ها برابر $\mathrm{count}(A)=7$، $\mathrm{count}(B)=9$، $\mathrm{count}(C)=7$ و $\mathrm{count}(D)=5$ است که همگی $\ge 5$ هستند؛ پس $L_1 = \{A, B, C, D\}$. هم‌زمان زوج‌های سبدها به باکت‌ها هش می‌شوند (جدول~\ref{tab:pcy-buckets}).
+
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\renewcommand{\arraystretch}{1.12}
+		\caption{نگاشت زوج‌ها به باکت‌ها و تشکیل بیت‌مپ در گذر اول \lr{PCY} ($s=5$)}
+		\label{tab:pcy-buckets}
+		\begin{tabular}{@{}c c c c c@{}}
+			\toprule
+			\rowcolor{headerBg}
+			\textbf{باکت} & \textbf{زوج‌های نگاشت‌شده} & \textbf{پشتیبانی زوج‌ها} & \textbf{مجموع باکت} & \textbf{بیت‌مپ ($s=5$)} \\
+			\midrule
+			$0$ & $\{A,D\}:(1,4)$ و $\{B,C\}:(2,3)$ & $4$ و $7$ & $4 + 7 = 11 \ge 5$ & $1$ (پرتکرار) \\
+			$1$ & $\{B,D\}:(2,4)$ & $5$ & $5 \ge 5$ & $1$ (پرتکرار) \\
+			$2$ & $\{C,D\}:(3,4)$ & $4$ & $4 < 5$ & $0$ (غیرپرتکرار) \\
+			$3$ & $\{A,B\}:(1,2)$ & $7$ & $7 \ge 5$ & $1$ (پرتکرار) \\
+			$4$ & $\{A,C\}:(1,3)$ & $5$ & $5 \ge 5$ & $1$ (پرتکرار) \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	یک زوج $\{i,j\}$ زمانی کاندید گذر دوم می‌شود که $i, j \in L_1$ و $\mathrm{bitmap}[h(i,j)] = 1$ باشد. بنابراین زوج $\{C,D\}$ به دلیل قرارگیری در باکت $2$ (بیت $0$) حذف شده و مجموعهٔ کاندیدها برابر است با:
+	\begin{equation}
+		C_2 = \bigl\{\{A,B\},\; \{A,C\},\; \{A,D\},\; \{B,C\},\; \{B,D\}\bigr\}
+	\end{equation}
+
+	\subsection{ب) زوج‌های پرتکرار نهایی}
+
+	در گذر دوم، پشتیبانی دقیق ۵ زوج کاندید شمارش و با $s=5$ مقایسه می‌شود: $\{A,B\}:7$، $\{A,C\}:5$، $\{B,C\}:7$ و $\{B,D\}:5$ پرتکرار باقی می‌مانند و زوج $\{A,D\}$ با پشتیبانی $4 < 5$ حذف می‌گردد:
+	\begin{equation}
+		L_2 = \bigl\{\{A,B\}:7,\; \{A,C\}:5,\; \{B,C\}:7,\; \{B,D\}:5\bigr\}
+	\end{equation}
+
+	\subsection{ج) تحلیل کاندید ماندن $AD$ و شرط لازم بودن باکت پرتکرار}
+
+	\begin{itemize}
+		\item \textbf{چرا زوج $AD$ کاندید باقی می‌ماند؟} به دلیل \textbf{برخورد هش (\lr{hash collision})}؛ زوج $\{A,D\}$ (پشتیبانی $4$) همراه با زوج پرتکرار $\{B,C\}$ (پشتیبانی $7$) هر دو به باکت $0$ نگاشت می‌شوند. از آنجا که \lr{PCY} در گذر اول تنها مجموع شمارش باکت‌ها را نگه می‌دارد، شمارش باکت $0$ برابر $11 \ge 5$ شده و بیت آن $1$ می‌شود؛ در نتیجه $\{A,D\}$ به عنوان مثبت کاذب وارد گذر دوم می‌گردد.
+		\item \textbf{چرا باکت پرتکرار شرط لازم است اما کافی نیست؟} از آنجا که $\mathrm{count}(b) = \sum_{h(p)=b} \mathrm{count}(p)$ و پشتیبانی‌ها نامنفی‌اند، اگر زوجی پرتکرار باشد ($\mathrm{count}(p) \ge s$)، باکت آن قطعاً شمارشی حداقل برابر $s$ دارد (شرط لازم؛ نبود منفی کاذب). اما برعکس آن لزوماً برقرار نیست، زیرا یک باکت ممکن است به علت حضور یک زوج پرتکرارِ دیگر (مانند $\{B,C\}$ در باکت $0$) یا تجمیع چند زوج غیرپرتکرار از آستانه عبور کند؛ لذا شمارش دقیق در گذر دوم ضروری است.
+	\end{itemize}
+
+	% =========================================================
+	% سؤال پنجم
+	% =========================================================
+	\newpage
+	\section{سؤال پنجم: پیاده‌سازی و تحلیل تجربی (نوت‌بوک‌های عملی)}
+
+	\begin{tcolorbox}[tealcard, title={ارجاع به گزارش و پیاده‌سازی در نوت‌بوک‌های عملی}]
+		\small
+		پیاده‌سازی الگوریتم‌ها، خروجی‌های اجرایی و پاسخ پرسش‌های تحلیلی مربوط به بخش عملی (سؤال پنجم) به صورت کامل در دو نوت‌بوک زیر ارائه شده است:
+		\begin{itemize}
+			\item \textbf{بخش الف (\lr{DGIM} روی جریان داده):} نوت‌بوک \code{BigData\_HW2\_Streaming.ipynb} همراه با فایل دادهٔ \code{stream\_events.csv}.
+			\item \textbf{بخش ب (\lr{A-Priori}، قوانین انجمنی و \lr{PCY}):} نوت‌بوک \code{BigData\_HW2\_AssociationRules.ipynb} همراه با فایل دادهٔ \code{market\_baskets.csv}.
+		\end{itemize}
+	\end{tcolorbox}
+
+\end{document}
