@@ -354,5 +354,32 @@
 	\end{figure}
 
 	% =========================================================
+	% سؤال دوم
+	% =========================================================
+	\newpage
+	\section{سؤال دوم: الگوریتم \lr{BFR}}
+
+	\subsection{الف) محاسبهٔ خلاصهٔ آماری اولیه ($N$، $\mathrm{SUM}$، $\mathrm{SUMSQ}$)}
+
+	برای هر خوشه، $\mathrm{SUM} = (\sum x_i, \sum y_i)$ و $\mathrm{SUMSQ} = (\sum x_i^2, \sum y_i^2)$ است و میانگین و واریانس از روابط $\mu_d = \frac{\mathrm{SUM}_d}{N}$ و $\sigma_d^2 = \frac{\mathrm{SUMSQ}_d}{N} - \mu_d^2$ به دست می‌آیند (جدول~\ref{tab:bfr-init}).
+
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\renewcommand{\arraystretch}{1.15}
+		\caption{خلاصهٔ آماری اولیهٔ خوشه‌های \lr{DS} و \lr{CS}}
+		\label{tab:bfr-init}
+		\begin{tabular}{@{}c c c c c c@{}}
+			\toprule
+			\rowcolor{headerBg}
+			\textbf{خوشه} & \textbf{$N$} & \textbf{$\mathrm{SUM}$} & \textbf{$\mathrm{SUMSQ}$} & \textbf{میانگین $\mu$} & \textbf{واریانس $\sigma^2$} \\
+			\midrule
+			$DS_1$ & $3$ & $(6,\, 4)$ & $(14,\, 6)$ & $(2,\, 1.3333)$ & $(0.6667,\, 0.2222)$ \\
+			$DS_2$ & $3$ & $(30,\, 26)$ & $(308,\, 228)$ & $(10,\, 8.6667)$ & $(2.6667,\, 0.8889)$ \\
+			$CS_1$ & $3$ & $(15,\, 13)$ & $(77,\, 57)$ & $(5,\, 4.3333)$ & $(0.6667,\, 0.2222)$ \\
+			$CS_2$ & $3$ & $(18,\, 11)$ & $(110,\, 43)$ & $(6,\, 3.6667)$ & $(0.6667,\, 0.8889)$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
 
 \end{document}
