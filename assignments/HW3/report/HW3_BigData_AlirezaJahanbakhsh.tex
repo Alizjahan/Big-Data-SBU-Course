@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% Packages
+% =========================================================
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+
+% =========================================================
+% Color Palette (Harmonious Modern Academic)
+% =========================================================
+\definecolor{primaryColor}{RGB}{16, 44, 82}      % Deep Midnight Navy (#102C52)
+\definecolor{secondaryColor}{RGB}{28, 90, 160}   % Vibrant Royal Sapphire (#1C5AA0)
+\definecolor{accentColor}{RGB}{198, 130, 24}     % Warm Imperial Amber (#C68218)
+\definecolor{accentDark}{RGB}{160, 102, 14}      % Deep Ochre
+\definecolor{tealAccent}{RGB}{18, 128, 112}      % Persian Emerald Teal (#128070)
+\definecolor{textDark}{RGB}{44, 50, 60}          % Soft Charcoal (#2C323C)
+\definecolor{cardBg}{RGB}{252, 253, 255}         % Crisp Bright Card Body
+\definecolor{cardBorder}{RGB}{210, 220, 234}     % Soft Clean Border
+\definecolor{headerBg}{RGB}{236, 242, 250}       % Soft Navy Table Header Tint
+\definecolor{highlightRow}{RGB}{232, 246, 242}   % Soft Mint for Optimal Row
+
+% =========================================================
+% Hyperref Setup
+% =========================================================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=secondaryColor,
+	urlcolor=secondaryColor,
+	citecolor=secondaryColor,
+	pdftitle={گزارش جامع تمرین سوم تحلیل سیستم‌های داده‌های حجیم},
+	pdfauthor={علیرضا جهانبخش}
+}
+
+% =========================================================
+% Spacing & Typography
+% =========================================================
+\setstretch{1.22}
+\setlength{\parskip}{0.40em plus 0.08em minus 0.04em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{16pt}
+
+\setlist[itemize]{leftmargin=1.8em, itemsep=0.26em, topsep=0.22em, parsep=0.06em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.26em, topsep=0.22em, parsep=0.06em}
+
+% =========================================================
+% Headers and Footers
+% =========================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\textcolor{textDark}{تحلیل سیستم‌های داده‌های حجیم (\lr{Big Data})}}
+\fancyhead[L]{\small\textcolor{textDark}{تمرین سوم: خوشه‌بندی و تخصیص آنلاین تبلیغات}}
+\fancyfoot[C]{\small\textcolor{primaryColor}{\bfseries\thepage}}
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{%
+	{\color{accentColor}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}
+}
+
+% =========================================================
+% Section Formatting (Modern Minimalist)
+% =========================================================
+\titleformat{\section}
+	{\normalfont\large\bfseries\color{primaryColor}}
+	{\thesection}{0.7em}{}
+	[\vspace{0.10cm}{\color{cardBorder}\hrule height 0.6pt}]
+
+\titleformat{\subsection}
+	{\normalfont\normalsize\bfseries\color{secondaryColor}}
+	{\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+	{\normalfont\small\bfseries\color{textDark}}
+	{\thesubsubsection}{0.6em}{}
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+
+% =========================================================
+% Modern Harmonious Card Styles (tcolorbox)
+% =========================================================
+\tcbset{
+	cardbase/.style={
+		enhanced,
+		breakable,
+		colback=cardBg,
+		arc=2mm,
+		boxrule=0.8pt,
+		left=10pt,
+		right=10pt,
+		top=7pt,
+		bottom=7pt,
+		toptitle=4pt,
+		bottomtitle=4pt,
+		fonttitle=\small\bfseries,
+		coltitle=white,
+		titlerule=0pt,
+		before skip=5pt,
+		after skip=5pt
+	},
+	primarycard/.style={
+		cardbase,
+		colframe=primaryColor,
+		colbacktitle=primaryColor
+	},
+	accentcard/.style={
+		cardbase,
+		colframe=accentColor,
+		colbacktitle=accentColor
+	},
+	tealcard/.style={
+		cardbase,
+		colframe=tealAccent,
+		colbacktitle=tealAccent
+	}
+}
+
+\newcommand{\code}[1]{\lr{\texttt{#1}}}
+
+% =========================================================
+% Persian Language Setup with XB Niloofar Font
+% =========================================================
+\usepackage{xepersian}
+\settextfont{XB Niloofar}
+\setlatintextfont{XB Niloofar}
+
+\begin{document}
+
+	% =========================================================
+	% Title Page
+	% =========================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+
+		\begingroup
+		\setstretch{1.05}
+
+		\vspace*{0.2cm}
+
+		\noindent\textcolor{primaryColor}{\rule{\textwidth}{1.0pt}}\\[-0.18cm]
+		\noindent\textcolor{accentColor}{\rule{0.35\textwidth}{1.0pt}}
+
+		\vspace{0.5cm}
+
+		\begin{minipage}{0.20\textwidth}
+			\centering
+			\IfFileExists{images/logo.png}{
+				\includegraphics[width=0.90\textwidth]{images/logo.png}
+			}{
+				\vspace{1.0cm}
+				{\small\bfseries [دانشگاه شهید بهشتی]}
+				\vspace{1.0cm}
+			}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.76\textwidth}
+			{\Large\bfseries\textcolor{primaryColor}{دانشگاه شهید بهشتی}}\\[0.12cm]
+			{\normalsize دانشکده مهندسی و علوم کامپیوتر}\\[0.08cm]
+			{\normalsize گروه علم داده‌ها}\\[0.12cm]
+			{\large درس تحلیل سیستم‌های داده‌های حجیم (\lr{Big Data})}\\[0.12cm]
+			\textcolor{accentColor}{\rule{0.55\textwidth}{0.6pt}}
+		\end{minipage}
+
+		\vspace{2.8cm}
+
+		{\normalsize\bfseries\textcolor{accentColor}{گزارش جامع تمرین سوم}}\\[0.30cm]
+		{\LARGE\bfseries\textcolor{primaryColor}{خوشه‌بندی سلسله‌مراتبی، \lr{BFR} و تخصیص آنلاین تبلیغات}}\\[0.20cm]
+		{\small\textcolor{textDark}{روش‌های \lr{Single/Centroid Linkage}، الگوریتم \lr{BFR}، الگوریتم حریصانه و \lr{BALANCE} تعمیم‌یافته}}
+
+		\vspace{1.4cm}
+
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=primaryColor,
+			width=0.88\textwidth,
+			arc=1.0mm,
+			boxrule=0.6pt,
+			left=12pt,
+			right=12pt,
+			top=8pt,
+			bottom=8pt
+			]
+			{\small\bfseries\textcolor{primaryColor}{مشخصات گزارش و تحویل‌دهنده}}
+
+			\vspace{0.12cm}
+			\textcolor{accentColor}{\rule{\textwidth}{0.4pt}}
+			\vspace{0.18cm}
+
+			\renewcommand{\arraystretch}{1.25}
+			\small
+			\begin{tabular}{@{}>{\bfseries\color{primaryColor}}l@{\hspace{1.2cm}}l@{}}
+				استاد درس:         & سرکار خانم دکتر محبوبه ریاحی مدور \\
+				دستیاران آموزشی:   & سرکار خانم تارا زارع و جناب آقای رمضانی \\
+				دانشجو:            & علیرضا جهانبخش \\
+				شماره دانشجویی:    & ۴۰۴۴۲۲۲۰۶ \\
+				نیم‌سال تحصیلی:     & ۴۰۵۱ (پاییز ۱۴۰۵) \\
+				تاریخ تحویل:       & دی ۱۴۰۵ \\
+				مخزن گیت‌هاب:      & \href{https://github.com/Alizjahan/Big-Data-SBU-Course/tree/main/assignments/HW3}{\lr{\texttt{Big-Data-SBU-Course/HW3}}} \\
+			\end{tabular}
+			\renewcommand{\arraystretch}{1}
+		\end{tcolorbox}
+
+		\vfill
+
+		\textcolor{accentColor}{\rule{0.32\textwidth}{0.6pt}}\\[0.15cm]
+		{\normalsize\bfseries\textcolor{primaryColor}{دانشکده مهندسی و علوم کامپیوتر}}\\[0.05cm]
+		{\footnotesize\textcolor{textDark}{گروه علم داده‌ها}}
+
+		\endgroup
+	\end{titlepage}
+
+	\tableofcontents
+	\newpage
+
+	% =========================================================
+
+\end{document}
