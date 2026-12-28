@@ -234,5 +234,125 @@
 	\newpage
 
 	% =========================================================
+	% سؤال اول
+	% =========================================================
+	\section{سؤال اول: خوشه‌بندی سلسله‌مراتبی تجمیعی (\lr{Single} و \lr{Centroid Linkage})}
+
+	هشت نقطه در فضای دوبعدی با مختصات $A(2,3)$، $B(4,3)$، $C(6,7)$، $D(8,8)$، $E(3,4)$، $F(6,6)$، $G(7,3)$ و $H(9,4)$ و فاصلهٔ اقلیدسی مفروض هستند.
+
+	\subsection{الف) اجرای گام‌به‌گام خوشه‌بندی تجمیعی}
+
+	\subsubsection{۱. روش \lr{Single Linkage} (کمینهٔ فاصلهٔ دو نقطه بین دو خوشه)}
+	فاصلهٔ دو خوشهٔ $C_i$ و $C_j$ برابر $d(C_i, C_j) = \min_{p \in C_i, q \in C_j} \|p - q\|_2$ است:
+	\begin{enumerate}
+		\item \textbf{گام ۱:} کمترین فاصله بین $C(6,7)$ و $F(6,6)$ است: $d(C, F) = \sqrt{0^2 + 1^2} = 1.0000$. خوشهٔ $\{C,F\}$ تشکیل می‌شود.
+		\item \textbf{گام ۲:} دو جفت $(A,E)$ و $(B,E)$ هر دو دارای کمترین فاصلهٔ $\sqrt{1^2 + 1^2} = \sqrt{2} \approx 1.4142$ هستند. با انتخاب الفبایی $(A,E)$، خوشهٔ $\{A,E\}$ تشکیل می‌گردد.
+		\item \textbf{گام ۳:} فاصلهٔ $\{A,E\}$ تا $B(4,3)$ از طریق $d(E,B) = \sqrt{2} \approx 1.4142$ کمینه است؛ بنابراین $\{A,E\}$ و $\{B\}$ ادغام شده و $\{A,E,B\}$ شکل می‌گیرد.
+		\item \textbf{گام ۴:} دو جفت $(\{C,F\}, D)$ و $(G, H)$ هر دو دارای فاصلهٔ $\sqrt{2^2 + 1^2} = \sqrt{5} \approx 2.2361$ هستند ($d(C,D)=\sqrt{5}$ و $d(G,H)=\sqrt{5}$). با انتخاب $(\{C,F\}, D)$، خوشهٔ $\{C,F,D\}$ تشکیل می‌شود.
+		\item \textbf{گام ۵:} در گام بعد، جفت $(G,H)$ با فاصلهٔ $\sqrt{5} \approx 2.2361$ ادغام شده و $\{G,H\}$ را می‌سازد.
+		\item \textbf{گام ۶:} کمترین فاصلهٔ باقی‌مانده بین $\{A,E,B\}$ و $\{G,H\}$ از طریق $d(B,G) = |7 - 4| = 3.0000$ است (در حالی که $d(\{A,E,B\},\{C,F,D\}) = d(E,F) = \sqrt{13} \approx 3.6056$ و $d(\{C,F,D\},\{G,H\}) = d(F,G) = \sqrt{10} \approx 3.1623$). پس $\{A,E,B\}$ و $\{G,H\}$ ادغام می‌شوند.
+		\item \textbf{گام ۷:} دو خوشهٔ نهایی $\{A,E,B,G,H\}$ و $\{C,F,D\}$ با فاصلهٔ $d(F,G) = \sqrt{1^2 + 3^2} = \sqrt{10} \approx 3.1623$ در یک خوشهٔ کل ادغام می‌شوند.
+	\end{enumerate}
+
+	\subsubsection{۲. روش \lr{Centroid Linkage} (فاصلهٔ اقلیدسی میان مراکز خوشه‌ها)}
+	در هر گام، مرکز خوشهٔ ادغام‌شده با میانگین مختصات نقاط آن به‌روزرسانی می‌شود:
+	\begin{enumerate}
+		\item \textbf{گام ۱:} ادغام $C(6,7)$ و $F(6,6)$ با فاصلهٔ $1.0000$؛ مرکز جدید: $\mu_{CF} = (6.0000,\, 6.5000)$.
+		\item \textbf{گام ۲:} در تساوی $(A,E)$ و $(B,E)$ با فاصلهٔ $\sqrt{2} \approx 1.4142$، جفت $(A,E)$ ادغام می‌شود؛ مرکز جدید: $\mu_{AE} = (2.5000,\, 3.5000)$.
+		\item \textbf{گام ۳:} فاصلهٔ $\mu_{AE}(2.5, 3.5)$ تا $B(4,3)$ برابر $\sqrt{1.5^2 + (-0.5)^2} = \sqrt{2.5} \approx 1.5811$ است (کمتر از $d(G,H)=\sqrt{5}$). پس $\{A,E\}$ و $\{B\}$ ادغام شده و $\mu_{AEB} = (3.0000,\, 3.3333)$ می‌شود.
+		\item \textbf{گام ۴:} ادغام $G(7,3)$ و $H(9,4)$ با فاصلهٔ $\sqrt{2^2 + 1^2} = \sqrt{5} \approx 2.2361$؛ مرکز جدید: $\mu_{GH} = (8.0000,\, 3.5000)$.
+		\item \textbf{گام ۵:} ادغام $\{C,F\}$ با $D(8,8)$ با فاصلهٔ $\sqrt{(8-6)^2 + (8-6.5)^2} = \sqrt{6.25} = 2.5000$؛ مرکز جدید: $\mu_{CFD} = (6.6667,\, 7.0000)$.
+		\item \textbf{گام ۶:} مقایسهٔ فواصل باقی‌مانده: $d(\mu_{CFD}, \mu_{GH}) = \sqrt{(6.6667-8)^2 + (7-3.5)^2} \approx 3.7454$، $d(\mu_{AEB}, \mu_{GH}) \approx 5.0028$ و $d(\mu_{AEB}, \mu_{CFD}) \approx 5.1881$. پس $\{C,F,D\}$ و $\{G,H\}$ ادغام شده و $\mu_{CFDGH} = (7.2000,\, 5.6000)$ می‌شود.
+		\item \textbf{گام ۷:} ادغام دو خوشهٔ نهایی $\{C,F,D,G,H\}$ و $\{A,E,B\}$ با فاصلهٔ $\sqrt{(7.2-3)^2 + (5.6-3.3333)^2} \approx 4.7726$؛ مرکز کل: $(5.6250,\, 4.7500)$.
+	\end{enumerate}
+
+	\subsection{ب) رسم \lr{Dendrogram} برای هر دو روش}
+
+	در شکل~\ref{fig:dendrograms}، نمودار دندروگرام هر دو روش همراه با ارتفاع دقیق ادغام‌ها رسم شده است.
+
+	\begin{figure}[H]
+		\centering
+		\begin{subfigure}[b]{0.48\textwidth}
+			\centering
+			\begin{latin}
+			\begin{tikzpicture}[scale=0.85, every node/.style={font=\scriptsize}]
+				% Y-axis
+				\draw[->] (0,0) -- (0,4.0) node[above] {Height};
+				\foreach \y in {0,1,2,3} {
+					\draw (-0.08,\y) -- (0.08,\y) node[left=4pt] {\y};
+				}
+				% Leaves: A, E, B, G, H, C, F, D
+				\foreach \x/\lbl in {0.8/A, 1.5/E, 2.2/B, 3.0/G, 3.7/H, 4.5/C, 5.2/F, 5.9/D} {
+					\node[below] at (\x, 0) {\textbf{\lbl}};
+				}
+				% Step 1: C-F at 1.0
+				\draw[secondaryColor, thick] (4.5,0) |- (4.85,1.0) -| (5.2,0);
+				\node[above, color=secondaryColor] at (4.85,1.0) {1.00};
+				% Step 2: A-E at 1.41
+				\draw[secondaryColor, thick] (0.8,0) |- (1.15,1.41) -| (1.5,0);
+				\node[left, color=secondaryColor] at (0.8,1.41) {1.41};
+				% Step 3: (A,E)-B at 1.41 (drawn slightly above at 1.55 for visibility with label 1.41)
+				\draw[tealAccent, thick] (1.15,1.41) |- (1.68,1.62) -| (2.2,0);
+				\node[above, color=tealAccent] at (1.68,1.62) {1.41};
+				% Step 4: (C,F)-D at 2.24
+				\draw[secondaryColor, thick] (4.85,1.0) |- (5.38,2.24) -| (5.9,0);
+				\node[above, color=secondaryColor] at (5.38,2.24) {2.24};
+				% Step 5: G-H at 2.24
+				\draw[secondaryColor, thick] (3.0,0) |- (3.35,2.24) -| (3.7,0);
+				\node[above, color=secondaryColor] at (3.35,2.24) {2.24};
+				% Step 6: (A,E,B)-(G,H) at 3.00
+				\draw[accentDark, thick] (1.68,1.62) |- (2.51,3.00) -| (3.35,2.24);
+				\node[above, color=accentDark] at (2.51,3.00) {3.00};
+				% Step 7: All at 3.16
+				\draw[primaryColor, thick] (2.51,3.00) |- (3.95,3.40) -| (5.38,2.24);
+				\node[above, color=primaryColor] at (3.95,3.40) {3.16};
+			\end{tikzpicture}
+			\end{latin}
+			\caption{\lr{Single Linkage}}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\textwidth}
+			\centering
+			\begin{latin}
+			\begin{tikzpicture}[scale=0.85, every node/.style={font=\scriptsize}]
+				% Y-axis (scaled y = height * 0.72)
+				\draw[->] (0,0) -- (0,4.0) node[above] {Height};
+				\foreach \h/\lbl in {0/0, 0.72/1, 1.44/2, 2.16/3, 2.88/4, 3.60/5} {
+					\draw (-0.08,\h) -- (0.08,\h) node[left=4pt] {\lbl};
+				}
+				% Leaves: A, E, B, C, F, D, G, H
+				\foreach \x/\lbl in {0.8/A, 1.5/E, 2.2/B, 3.1/C, 3.8/F, 4.5/D, 5.3/G, 6.0/H} {
+					\node[below] at (\x, 0) {\textbf{\lbl}};
+				}
+				% Step 1: C-F at 1.00 -> y=0.72
+				\draw[secondaryColor, thick] (3.1,0) |- (3.45,0.72) -| (3.8,0);
+				\node[above, color=secondaryColor] at (3.45,0.72) {1.00};
+				% Step 2: A-E at 1.41 -> y=1.02
+				\draw[secondaryColor, thick] (0.8,0) |- (1.15,1.02) -| (1.5,0);
+				\node[left, color=secondaryColor] at (0.8,1.02) {1.41};
+				% Step 3: (A,E)-B at 1.58 -> y=1.14
+				\draw[tealAccent, thick] (1.15,1.02) |- (1.68,1.24) -| (2.2,0);
+				\node[above, color=tealAccent] at (1.68,1.24) {1.58};
+				% Step 4: G-H at 2.24 -> y=1.61
+				\draw[secondaryColor, thick] (5.3,0) |- (5.65,1.61) -| (6.0,0);
+				\node[above, color=secondaryColor] at (5.65,1.61) {2.24};
+				% Step 5: (C,F)-D at 2.50 -> y=1.80
+				\draw[secondaryColor, thick] (3.45,0.72) |- (3.98,1.80) -| (4.5,0);
+				\node[above, color=secondaryColor] at (3.98,1.80) {2.50};
+				% Step 6: (C,F,D)-(G,H) at 3.75 -> y=2.70
+				\draw[accentDark, thick] (3.98,1.80) |- (4.81,2.70) -| (5.65,1.61);
+				\node[above, color=accentDark] at (4.81,2.70) {3.75};
+				% Step 7: All at 4.77 -> y=3.43
+				\draw[primaryColor, thick] (1.68,1.24) |- (3.25,3.43) -| (4.81,2.70);
+				\node[above, color=primaryColor] at (3.25,3.43) {4.77};
+			\end{tikzpicture}
+			\end{latin}
+			\caption{\lr{Centroid Linkage}}
+		\end{subfigure}
+		\caption{نمودار دندروگرام دو روش \lr{Single Linkage} و \lr{Centroid Linkage} همراه با ارتفاع ادغام‌ها}
+		\label{fig:dendrograms}
+	\end{figure}
+
+	% =========================================================
 
 \end{document}
