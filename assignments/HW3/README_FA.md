@@ -10,5 +10,20 @@
 
 تغییر زبان مستندات: [English](README.md) | **فارسی**
 
+---
+
+## ساختار دایرکتوری تمرین
+
+```plaintext
+assignments/HW3/
+├── HW3_BigData_AlirezaJahanbakhsh.ipynb   # تحلیل داده‌های HBData، الگوریتم‌های حریصانه و BALANCE تعمیم‌یافته
+├── README.md                            # مستندات انگلیسی تمرین
+├── README_FA.md                         # مستندات فارسی تمرین
+└── report/
+    ├── HW3_BigData_AlirezaJahanbakhsh.pdf # گزارش تشریحی و تحلیلی (XeLaTeX + TikZ)
+    ├── HW3_BigData_AlirezaJahanbakhsh.tex # سورس کد لاتک
+    └── images/                            # نشان‌واره دانشگاه
+```
+
 
 </div>
