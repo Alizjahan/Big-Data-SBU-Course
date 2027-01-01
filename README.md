@@ -80,6 +80,7 @@ Big-Data-SBU-Course/
 | :--- | :--- | :--- | :--- |
 | **[HW1 — MapReduce & LSH](assignments/HW1/)** | Matrix Multiplication, Relational Algebra, MovieLens Rating Aggregation, Random-Hyperplane LSH on Medical Embeddings | PySpark, Sentence-Transformers, XeLaTeX | [Code & Documentation](assignments/HW1/) • [فارسی](assignments/HW1/README_FA.md) |
 | **[HW2 — Data Streams & Association Rules](assignments/HW2/)** | Stream Sampling, DGIM, Bloom Filter, Flajolet–Martin, A-Priori, Association Rules, Two-Pass PCY | Python, Pandas, XeLaTeX | [Code & Documentation](assignments/HW2/) • [فارسی](assignments/HW2/README_FA.md) |
+| **[HW3 — Clustering & Online Ad Allocation](assignments/HW3/)** | Hierarchical Clustering, BFR, Greedy vs. BALANCE, Generalized Balance on HBData | Python, NumPy, Pandas, Matplotlib, XeLaTeX | [Code & Documentation](assignments/HW3/) • [فارسی](assignments/HW3/README_FA.md) |
 
 - **Final Project (final-project/):** An end-to-end distributed data processing capstone project solving a real-world massive data mining challenge.
 
