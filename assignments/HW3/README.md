@@ -37,3 +37,8 @@ Evaluates **Greedy** and **Generalized Balance** on the first `100,000` auction 
 - **Set 2:** Greedy achieves `10,175.79` vs. `10,054.24` for Generalized Balance (`-1.19%`), demonstrating that neither algorithm dominates on every single non-adversarial sequence when budgets are not exhausted.
 - **Scalability:** Both algorithms scale linearly in `O(R * K)` time (`~9.5 ms` for Greedy and `~15.4 ms` for Generalized Balance on `100,000` requests) and support `O(K)`-memory streaming execution.
 
+---
+
+## Theoretical Report
+
+Complete derivations and TikZ dendrograms for Questions 1–4 (Hierarchical Clustering, BFR, Online Matching, and Expected-Revenue Generalized Balance) are in `report/HW3_BigData_AlirezaJahanbakhsh.pdf`.
